@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Book an appointment at Naturals Unisex Salon, Arumbakkam, Chennai.">
+<title>Naturals Unisex Salon | Book Appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" onclick="confirmLeave(event)">Naturals Unisex Salon</a>
+    <nav class="nav-links" aria-label="Main">
+        <a href="#" data-page="homeScreen" class="active" onclick="openPage('homeScreen'); return false;">Home</a>
+        <a href="#" data-page="servicesScreen" onclick="openPage('servicesScreen'); return false;">Services</a>
+        <a href="#" data-page="contactScreen" onclick="openPage('contactScreen'); return false;">Contact</a>
+    </nav>
+    <button class="nav-book" type="button" onclick="startBooking()">Book Now</button>
+</header>
+
+<main class="container">
+
+    <!-- HOME -->
+    <section class="screen active" id="homeScreen">
+        <div class="hero-band">
+            <div class="home-text">
+                <p class="eyebrow">ARUMBAKKAM · CHENNAI</p>
+                <h1>Naturals Unisex Salon</h1>
+                <p class="intro">
+                    Hair, massage and spa services for men and women.
+                    Send your appointment request online in a few simple steps.
+                </p>
+                <div class="hero-actions">
+                    <button class="primary-btn" type="button" onclick="startBooking()">Book Now <span>→</span></button>
+                    <button class="ghost-btn" type="button" onclick="openPage('servicesScreen')">View Services</button>
+                </div>
+            </div>
+            <div class="home-image">
+                <img src="images/hero.jpg" alt="Hair styling at Naturals Unisex Salon">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="screen" id="servicesScreen">
+        <div class="page-head">
+            <p class="eyebrow">OUR SERVICES</p>
+            <h2>Services &amp; prices</h2>
+            <p class="helper-text">All prices in ₹.</p>
+        </div>
+
+        <div class="gender-grid">
+            <div class="gender-col">
+                <img class="gender-img" src="images/men.jpg" alt="Men's services at Naturals Unisex Salon">
+                <h3 class="gender-title">Men</h3>
+                <div class="list-group">
+                    <div class="price-row"><span>Haircut</span><strong>₹100</strong></div>
+                    <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹150</strong></div>
+                    <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Massage</span><strong>₹200</strong></div>
+                    <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹250</strong></div>
+                </div>
+            </div>
+
+            <div class="gender-col">
+                <img class="gender-img" src="images/women.jpg" alt="Women's services at Naturals Unisex Salon">
+                <h3 class="gender-title">Women</h3>
+                <div class="list-group">
+                    <div class="price-row"><span>Haircut</span><strong>₹200</strong></div>
+                    <div class="price-row"><span>Hair styling &amp; hair-do</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair colouring</span><strong>₹250</strong></div>
+                    <div class="price-row"><span>Hair spa</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Massage</span><strong>₹300</strong></div>
+                    <div class="price-row"><span>Hands &amp; feet spa</span><strong>₹300</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-cta">
+            <button class="primary-btn" type="button" onclick="startBooking()">Book an appointment <span>→</span></button>
+        </div>
+    </section>
+
+    <!-- CONTACT / BOOKING -->
+    <section class="screen" id="contactScreen">
+        <div class="page-head">
+            <p class="eyebrow">BOOK VIA CONTACT US</p>
+            <h2>Book your experience</h2>
+            <p class="step-label" id="stepLabel">Step 1 of 4</p>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- STEP 1: SERVICE -->
+        <div class="booking-step active" id="step1">
+            <h3>Choose your service</h3>
+            <p class="helper-text">Select the service you would like to request.</p>
+
+            <h4>Men's</h4>
+            <div class="service-grid">
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Haircut')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-haircut.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Haircut</strong><small>₹100</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Styling &amp; Hair Do')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-hair-styling.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Styling &amp; Hair Do</strong><small>₹150</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Colouring')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-hair-colouring.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Colouring</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hair Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-hair-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hair Spa</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Massage')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-massage.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Massage</strong><small>₹200</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Men\'s Hands &amp; Feet Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/mens-hands-feet-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Men's Hands &amp; Feet Spa</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+            </div>
+
+            <h4>Women's</h4>
+            <div class="service-grid">
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Haircut')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-haircut.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Haircut</strong><small>₹200</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Styling &amp; Hair Do')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-hair-styling.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Styling &amp; Hair Do</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Colouring')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-hair-colouring.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Colouring</strong><small>₹250</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hair Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-hair-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hair Spa</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Massage')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-massage.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Massage</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+                <button class="service-card" type="button" onclick="selectService(this, 'Women\'s Hands &amp; Feet Spa')" aria-pressed="false">
+                    <span class="service-thumb"><img src="images/womens-hands-feet-spa.jpg" alt="" loading="lazy"></span>
+                    <span class="service-info"><strong>Women's Hands &amp; Feet Spa</strong><small>₹300</small></span>
+                    <span class="service-arrow">↗</span>
+                </button>
+            </div>
+
+            <p class="error-message" id="serviceError" role="alert"></p>
+
+            <div class="button-row button-row-end">
+                <button class="primary-btn" id="serviceContinue" type="button" onclick="goToStep(2)" disabled>
+                    Continue <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2: DATE AND TIME -->
+        <div class="booking-step" id="step2">
+            <h3>Select date &amp; time</h3>
+            <p class="helper-text">Choose a date, then a time slot.</p>
+
+            <div class="selection-panel">
+                <h4>Choose a date</h4>
+                <div class="date-grid" id="dateGrid"></div>
+            </div>
+
+            <div class="selection-panel">
+                <h4>Choose a time slot</h4>
+                <div id="timeGrid"></div>
+            </div>
+
+            <p class="slot-note">Slot availability shown here is for this prototype only.</p>
+            <p class="error-message" id="dateError" role="alert"></p>
+
+            <div class="button-row">
+                <button class="secondary-btn" type="button" onclick="goToStep(1)">← Back</button>
+                <button class="primary-btn" id="dateContinue" type="button" onclick="goToStep(3)" disabled>Continue <span>→</span></button>
+            </div>
+        </div>
+
+        <!-- STEP 3: YOUR DETAILS -->
+        <div class="booking-step" id="step3">
+            <h3>Your details</h3>
+            <p class="helper-text">Enter your contact details for this request.</p>
+
+            <div class="form-panel">
+                <form id="customerForm" novalidate onsubmit="event.preventDefault(); goToStep(4);">
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" autocomplete="name">
+                    <p class="error-message" id="nameError" role="alert"></p>
+
+                    <label for="phone">Phone Number</label> <p class="helper-text">Enter 10 digits, without +91.</p>
+                    <input type="tel" id="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="10">
+                    <p class="error-message" id="phoneError" role="alert"></p>
+
+                    <label for="email">Email Address <span>(Optional)</span></label>
+                    <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+                    <p class="error-message" id="emailError" role="alert"></p>
+
+                    <label for="message">Additional Message <span>(Optional)</span></label>
+                    <textarea id="message" placeholder="Any special request?"></textarea>
+
+                    <div class="button-row">
+                        <button type="button" class="secondary-btn" onclick="goToStep(2)">← Back</button>
+                        <button type="submit" class="primary-btn">Review Booking <span>→</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 4: REVIEW -->
+        <div class="booking-step" id="step4">
+            <h3>Review your appointment</h3>
+            <p class="helper-text">Check your details before submitting your request.</p>
+
+            <div class="summary-card">
+                <div class="summary-heading">
+                    <h4>Service</h4>
+                    <button class="edit-btn" type="button" onclick="goToStep(1)">Edit</button>
+                </div>
+                <p id="summaryService"></p>
+
+                <hr>
+
+                <div class="summary-heading">
+                    <h4>Date &amp; Time</h4>
+                    <button class="edit-btn" type="button" onclick="goToStep(2)">Edit</button>
+                </div>
+                <p id="summaryDate"></p>
+                <p id="summaryTime"></p>
+
+                <hr>
+
+                <div class="summary-heading">
+                    <h4>Your Details</h4>
+                    <button class="edit-btn" type="button" onclick="goToStep(3)">Edit</button>
+                </div>
+                <p id="summaryName"></p>
+                <p id="summaryPhone"></p>
+                <p id="summaryEmail"></p>
+
+                <hr>
+
+                <h4>Salon Location</h4>
+                <p>Naturals Unisex Salon, Arumbakkam, Chennai</p>
+            </div>
+
+            <div class="notice-panel">
+                This is a student prototype. Submitting creates a demo request only
+                and does not reserve a real salon appointment.
+            </div>
+
+            <p class="error-message" id="reviewError" role="alert"></p>
+
+            <div class="button-row">
+                <button class="secondary-btn" type="button" onclick="goToStep(3)">← Back</button>
+                <button class="primary-btn" type="button" onclick="confirmBooking()">Submit Request <span>→</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section class="screen" id="confirmationScreen">
+        <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+            <p class="eyebrow">THANK YOU</p>
+            <h2>Your request has been received.</h2>
+            <p class="confirmation-intro">
+                Your demo request has been recorded.
+                Please contact the salon to confirm actual availability.
+            </p>
+
+            <div class="reference-box">
+                <span class="mini-label">YOUR REFERENCE NUMBER</span>
+                <h3 id="referenceNumber"></h3>
+            </div>
+
+            <div class="summary-card confirmation-details">
+                <h4>Appointment Details</h4>
+                <p id="confirmService"></p>
+                <p id="confirmDate"></p>
+                <p id="confirmTime"></p>
+
+                <hr>
+
+                <h4>Salon Address</h4>
+                <p>Naturals Unisex Salon, No. 87, 1st Floor, MMDA Colony, Razack Garden, Arumbakkam, Chennai – 600106.</p>
+
+
+                <hr>
+
+                <h4>Contact the Salon</h4>
+                <p>Phone: <a href="tel:+914423630328">+91 44 2363 0328</a></p>
+                <p>Email: <a href="mailto:gmb@naturals.in">gmb@naturals.in</a></p>
+
+                <hr>
+
+                <h4>Opening Hours</h4>
+                <p>Monday to Saturday: 10:00 AM – 9:00 PM</p>
+            </div>
+
+            <a class="secondary-btn call-btn" href="tel:+914423630328">Call the salon</a>
+            <button class="text-btn" type="button" onclick="goHome()">← Back to Home</button>
+
+            <p class="helper-text">Student UI/UX prototype · Reference number for demonstration only.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Naturals Unisex Salon, Arumbakkam branch, Chennai.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
